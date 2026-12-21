@@ -6,6 +6,17 @@ clusters from a fixed geode rig.
 Built against **stock ZenithProxy 1.21.4**. No fork, no core changes, no Baritone patches — it
 loads into an unmodified `java`-channel instance from `plugins/`.
 
+**Two jars, one source.** Each release has:
+
+| Jar | For |
+| --- | --- |
+| `AutoAmethyst-<version>.jar` | stock ZenithProxy (1.21.4) |
+| `AutoAmethyst-AquariusProxy-<version>.jar` | [AquariusProxy](https://github.com/aquariusnetwork9/AquariusProxy) 6.0+ (1.21.4) |
+
+The ZenithProxy jar does not load on AquariusProxy (and the reverse), so pick the one that
+matches your proxy. Build them with `./gradlew build`; the AquariusProxy jar needs an
+AquariusProxy jar to compile against at `libs/AquariusProxy.jar` (or `-Paquarius_jar=...`).
+
 > **Status: 1.0.0.** Field-tested on a live AFK farm over an extended session with no anticheat
 > action against the account.
 
@@ -161,7 +172,7 @@ Any leg that stalls fails the leg and pauses the module with a reason, rather th
 
 ## Setup
 
-1. Drop the jar in `plugins/` and restart the proxy (plugins load at startup; there is no hot reload).
+1. Drop the jar for your proxy in `plugins/` and restart the proxy (plugins load at startup; there is no hot reload).
 2. Walk the bot to one interior corner of the geode: `autoamethyst box corner1`
 3. Walk to the opposite corner: `autoamethyst box corner2`
 4. Put Fortune III pickaxes (**no Silk Touch**) in the inventory.

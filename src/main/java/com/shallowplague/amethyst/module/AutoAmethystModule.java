@@ -1420,7 +1420,7 @@ public class AutoAmethystModule extends Module implements AutoAmethystApi {
     @Override
     public void setEnabled(final boolean enabled) {
         PLUGIN_CONFIG.harvest.enabled = enabled;
-        syncEnabledFromConfig();
+        super.setEnabled(enabled);
     }
 
     @Override

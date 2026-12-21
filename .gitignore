@@ -40,3 +40,4 @@ dataGenerator/run
 
 # Ignore Gradle build output directory
 build
+libs/*.jar

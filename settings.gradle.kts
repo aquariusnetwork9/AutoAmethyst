@@ -10,3 +10,4 @@ plugins {
 }
 
 rootProject.name = ext.properties["plugin_name"] as String
+include("aquarius")
